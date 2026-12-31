@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EditNova for HATO</title><meta name="description" content="From one ring to a whole campaign. HATO’s own studio for photos, videos and designs.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ECDDBE">
+<meta property="og:title" content="EditNova for HATO"><meta property="og:description" content="From one ring to a whole campaign."><meta property="og:type" content="website"><meta property="og:image" content="https://sharfuddin18.github.io/editnova/share.jpg">
+<link rel="icon" href="./icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..500&family=Comfortaa:wght@400;600&display=swap">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="gate">
+<div class="stage"><canvas aria-hidden="true"></canvas></div>
+<nav><img src="./logo/hato-black.svg" alt="Hatö The Ring Studio"><b>EditNova</b><a class="enter pill" href="https://www.hatoringstudio.com">Visit HATO</a></nav>
+<section class="s-hero"><div><h1>From one ring to a whole campaign.</h1><p>EditNova is HATO’s own studio for photos, videos and designs.</p><button type="button" class="go" id="down">See how it works</button><small>Scroll down and follow the gold</small></div><img class="flat" src="./welcome/ring.webp" alt=""></section>
+<section class="s-shoot"><div class="one"><h2>One photo goes in.</h2><p>An everyday picture of a ring, just as it is.</p></div><div class="six"><h2>Six come out.</h2><p>New light and new settings. The ring itself is never changed.</p></div></section>
+<section class="s-finish"><h2>Post. Reel. Standee.</h2><p>The same story, sized for the phone, the screen and the shop floor.</p></section>
+<section class="s-login"><div class="say"><img src="./logo/hato-white.svg" alt="Hatö The Ring Studio"><h2>Your Story,<br>in Your Hands</h2><p>Indiranagar · Commercial Street, Bengaluru</p></div><div class="slot"><div class="card"><h1>Made for the HATO team</h1><p>EditNova runs privately inside HATO for now. Our team’s login is coming to this page.</p><a class="go wide" href="https://www.hatoringstudio.com">Visit HATO The Ring Studio</a></div></div></section>
+</main>
+<script type="module">
+const G=document.querySelector('#gate'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelector('#down').onclick=()=>G.scrollTo({top:document.querySelector('.s-shoot').offsetTop,behavior:calm?'auto':'smooth'});
+const still=()=>G.classList.contains('gold')||G.classList.add('plain-page');setTimeout(still,7000);
+document.fonts.ready.then(()=>import('./welcome.js')).then(m=>m.story(G)).catch(still);
+</script>
+<noscript><style>#gate .flat{display:block;position:absolute;right:9vw;top:18vh;height:62vh}</style></noscript>
+</body>
+</html>
