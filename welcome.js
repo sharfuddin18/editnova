@@ -62,7 +62,7 @@ export function story(G){
     const loop=(cx,cy,a,b,z,from,turns,n)=>[...Array(n+1)].map((_,i)=>{const t=from+turns*Math.PI*2*i/n;return[cx+Math.cos(t)*a,cy+Math.sin(t)*b,Math.sin(t)*z]});
     return{radius:small?9:17,points:[
       [W*1.04,-120,-160],[W*.93,H*.12,-190],[rx+rw*.42,ry-rh*.02,-170],[hx+rw*.12,hy-rh*.02,-60],[hx-rw*.06,hy+rh*.03,45],[rx-rw*.55,ry+rh*.42,150],[rx-rw*.42,ry+rh*.68,150],[rx+rw*.25,ry+rh*.62,130],[rx+rw*.62,ry+rh*.72,60],
-      [W*.9,s.y+H*.12,-40],[px+pw*.62,py-pw*.42,-150],[px-pw*.35,py-pw*.55,-170],[px-pw*.74,py,20],[px-pw*.2,py+pw*.46,170],[px+pw*.62,py+pw*.3,120],...(small?[[px+pw*.5,py+pw*.86,40],[W*.42,row-cw*1.35,-60]]:[[W*.94,py+pw*1.1,30],[W*.9,s.y+H*1.02,20],[W*.7,s.y+H*1.16,0],[W*.36,s.y+H*1.17,-30]]),
+      [W*.9,s.y+H*.12,-40],[px+pw*.62,py-pw*.42,-150],[px-pw*.35,py-pw*.55,-170],[px-pw*.74,py,20],[px-pw*.2,py+pw*.46,170],[px+pw*.62,py+pw*.3,120],...(small?[[px+pw*.5,py+pw*.86,40],[W*.42,row-cw*1.35,-60]]:[[W*.94,py+pw*1.1,30],[W*.9,s.y+H*1.02,20],[W*.7,s.y+H*1.2,0],[W*.36,s.y+H*1.215,-30]]),
       [six[0].x-cw*.7,row-cw*.3,-120],[six[0].x-cw*.4,six[0].y+cw*.5,110],[six[1].x,six[1].y+cw*.2,-120],...(small?[]:[[six[2].x,six[2].y+cw*.5,130],[six[3].x,six[3].y+cw*.15,-130]]),[six[4].x,six[4].y+cw*.45,130],[six[5].x,six[5].y,-120],[Math.min(W*.985,six[5].x+cw*.72),six[5].y+cw*.75,40],
       [W*.8,f.y+H*.14,0],[W/2+ex*.95,ty-th*.42,-120],...loop(W/2,ty+th*.37,ex,ey,260,-.35,1.72,26),
       [W*.2,l.y-H*.02,40],[small?W*.2:W*.42,l.y+H*.02,0],...loop(gx,gy,cr,cr,30,-Math.PI*.72,-1.04,24)],
