@@ -1,5 +1,5 @@
 // Keeps EditNova working without the internet. Pages and code: newest first. Pictures, fonts and AI files: kept once fetched.
-const V = 'editnova-84dec319', CORE = ["./","./lib.js?v=84dec319","./lite.js?v=84dec319","./words.js?v=84dec319","./render.js?v=84dec319","./templates.js?v=84dec319","./app.js?v=84dec319","./motion.js?v=84dec319","./tools.js?v=84dec319","./extras.js?v=84dec319","./after.js?v=84dec319","./style.css?v=84dec319","./fonts.css?v=84dec319","./welcome.js"];
+const V = 'editnova-ac0dc6b2', CORE = ["./","./lib.js?v=ac0dc6b2","./lite.js?v=ac0dc6b2","./words.js?v=ac0dc6b2","./render.js?v=ac0dc6b2","./templates.js?v=ac0dc6b2","./app.js?v=ac0dc6b2","./motion.js?v=ac0dc6b2","./tools.js?v=ac0dc6b2","./extras.js?v=ac0dc6b2","./planner.js?v=ac0dc6b2","./after.js?v=ac0dc6b2","./style.css?v=ac0dc6b2","./fonts.css?v=ac0dc6b2","./welcome.js"];
 addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(K => Promise.all(K.filter(k => k.startsWith('editnova-') && k !== V && k !== 'editnova-big').map(k => caches.delete(k)))).then(() => clients.claim())));
 addEventListener('fetch', e => {

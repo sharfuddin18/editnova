@@ -87,7 +87,7 @@ async function home(on=true,sec=''){
   const H=$('#home');H.hidden=!on;ribbon?.end();ribbon=null;if(!on){layout();return}
   stop();endEdit();section=sec;try{await keep()}catch{}
   const S=SECTIONS.find(s=>s[0]===sec),q=el('input',{type:'search',placeholder:'Search tools and designs, like “erase” or “Diwali”'});q.setAttribute('aria-label','Search tools and templates');
-  const top=el('div',{className:'htop'},el('button',{type:'button',className:'mark',onclick:()=>home(true),innerHTML:$('header .mark').innerHTML}),q,btn('Back to my design',()=>home(false),{hidden:!stored.has(doc?.id)}),btn(me.name||'My work',account,{className:'who',title:'Your account'}));
+  const top=el('div',{className:'htop'},el('button',{type:'button',className:'mark',onclick:()=>home(true),innerHTML:$('header .mark').innerHTML}),q,btn('Back to my design',()=>home(false),{hidden:!stored.has(doc?.id)}),...(window.PLAN||typeof PLAN!=='undefined'?[btn('Planner',()=>PLAN.open(),{className:'who2'})]:[]),btn(me.name||'My work',account,{className:'who',title:'Your account'}));
   const body=el('div',{className:'hbody'});H.replaceChildren(top,body,el('p',{className:'by',textContent:'Developed by CodeMaster AI / Sharfuddin 18'}));H.scrollTop=0;
   const grid=L=>el('div',{className:'hgrid'},...L.map(t=>toolCard(t,true)));
   const tiles=L=>{const g=el('div',{className:'htpl'});for(const t of L){const d=fromTemplate(t),b=btn('',async()=>{await keep();await morph(b.querySelector('canvas'),()=>$('#board'),()=>{home(false);return useTemplate(t)})},{className:'tile'}),hold=el('span');b.dataset.htpl=t.id;b.append(hold,el('small',{},t.name,el('i',{textContent:t.tag})));g.append(b);thumb(d,d.pages[0],190).then(c=>hold.replaceWith(c))}return g};

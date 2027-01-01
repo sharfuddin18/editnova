@@ -229,6 +229,7 @@ window.LITE = (() => {
       case '/api/designs': return { designs: [...memory.designs.values()].filter(x => !x.bin).sort((a, b) => b.saved - a.saved).slice(0, 60).map(({ id, name, thumb, saved }) => ({ id, name, thumb, saved })) };
       case '/api/design': { const x = memory.designs.get(q.get('id')); if (!x || x.bin) oops('I can’t find that design any more.'); return JSON.parse(JSON.stringify(x)); }
       case '/api/bin': { const x = memory.designs.get(d.id); if (!x) oops('I can’t find that design any more.'); await put('designs', d.id, { ...x, bin: d.back ? 0 : Date.now() }); return {}; }
+      case '/api/plan': if (bodyless) return { plan: memory.files.get('plan')?.text || '' }; await put('files', 'plan', { text: String(d.plan || '') }); navigator.storage?.persist?.(); return {};
       case '/api/files': return { files: [] };
       case '/api/export': return { files: await savePages(d) };
       case '/api/font': { const h = [...new Uint8Array(await body.slice(0, 4).arrayBuffer())].map(v => v.toString(16).padStart(2, '0')).join(''); if (!['00010000', '74727565', '4f54544f', '774f4632', '774f4646'].includes(h) || body.size > 20e6) oops('Please choose a font file ending in .ttf, .otf or .woff2.'); const n = (name || 'My font').replace(/\.\w+$/, '').replace(/[^A-Za-z0-9 ]+/g, ' ').trim().slice(0, 40) || 'My font'; await put('files', 'font:' + n, { blob: body }); return { name: n }; }
