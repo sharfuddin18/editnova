@@ -1,34 +1,31 @@
-# EditNova for HATO: front page
+# EditNova for HATO
 
 [![EditNova: from one ring to a whole campaign](share.jpg)](https://sharfuddin18.github.io/editnova/)
 
 **[Open the live page](https://sharfuddin18.github.io/editnova/)**
 
-The animated front page of EditNova, HATO The Ring Studio's own studio for photos, videos and designs. As you scroll, one thread of gold passes through a ring, leads to a photo shoot and links every part of the story.
+EditNova is HATO The Ring Studio's own studio for photos, videos and designs. It runs in any modern browser, on a phone or computer. As you scroll, one thread of gold passes through a ring, leads to a photo shoot and links every part of the story.
 
 ## What is here
 
-This repository holds only the front page. EditNova itself, with its editor and logins, is private and does not run here.
+The front page, and EditNova's free web edition in `studio/`. The laptop edition, with logins and larger AI models, is private and is not here.
 
 ```text
 editnova/
-├── index.html     The page and its words
-├── style.css      Colours, type and layout
-├── welcome.js     The gold thread, drawn with three.js
-├── welcome/       Pictures made with EditNova
-├── logo/          Official HATO logos
-├── vendor/        three.js 0.170
-├── share.jpg      Preview picture for shared links
-└── icon.png       Browser tab icon
+├── index.html, style.css, page.js, welcome.js   The front page and its gold thread
+├── welcome/, logo/, vendor/                      Pictures, official logos, three.js 0.170
+└── studio/                                       The editor
+    ├── app.js, render.js, tools.js, extras.js    The editor itself
+    ├── lite.js                                   Keeps work in the browser; photos, sound and video
+    ├── ai.js, ort/, models/                      Photo AI that runs on the visitor's device
+    ├── fonts/, img/                              Free fonts and HATO's pictures
+    ├── sw.js, app.webmanifest                    Home-screen app and offline use
+    └── LICENCES.md                               Every free part and its licence
 ```
 
-## How it works
+## Privacy
 
-- A curve is laid out from the positions of the text and pictures, then turned into a ribbon of metal lit by soft studio lights.
-- Scrolling decides how far the gold may run. It passes in front of some pictures and behind others, so it feels like one scene.
-- The layout is measured again when the window changes, on laptops and phones.
-- If a device can't draw the animation, a still picture takes its place. The "reduce motion" setting is respected.
-- There is no framework, no build step, no form and no tracking code. Fonts come from Google Fonts.
+There is no server, login, cookie, form or tracking code. Designs, photos, videos and recordings stay in the visitor's own browser, and the page is not allowed to contact any other website. Clearing the browser's data also clears the designs, so use **My work > Keep a copy of my work**.
 
 ## Run it on your computer
 
@@ -50,4 +47,6 @@ The files are built from the private EditNova repository, so edits made here wou
 
 The HATO name, logo and ring photos belong to Serene Facets Private Limited. Please don't copy or reuse them, or this page's design. HATO: [hatoringstudio.com](https://www.hatoringstudio.com) · Indiranagar · Commercial Street, Bengaluru
 
-[three.js](https://threejs.org/) is used under the MIT licence, included in `vendor/three-LICENSE.txt`. Bodoni Moda and Comfortaa are open fonts, served by Google Fonts.
+[three.js](https://threejs.org/) is used under the MIT licence, included in `vendor/three-LICENSE.txt`. The editor's free parts and fonts are listed in `studio/LICENCES.md` and `studio/fonts/README.md`.
+
+Developed by CodeMaster AI / Sharfuddin 18.

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EditNova for HATO</title><meta name="description" content="HATO’s own design studio. Make posts, reels, cards and standees on your phone or computer.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#462A1C">
+<link rel="manifest" href="./app.webmanifest"><link rel="icon" href="./img/icon-192.png"><link rel="apple-touch-icon" href="./img/icon-192.png"><meta name="apple-mobile-web-app-title" content="EditNova">
+<link rel="stylesheet" href="./fonts.css?v=84dec319"><link rel="stylesheet" href="./style.css?v=84dec319">
+</head>
+<body>
+<div id="open" aria-hidden="true"><svg class="lines" viewBox="0 0 240 280"><path pathLength="1" style="--i:0" d="M93.5 112.500a82 82 0 1 0 53 0"/><path pathLength="1" style="--i:1" d="M98 125a69 69 0 1 0 44 0"/><path pathLength="1" style="--i:2" d="M88 40h64l24 27-56 58-56-58z"/><path pathLength="1" style="--i:3" d="M64 67h112"/><path pathLength="1" style="--i:4" d="M88 40l12 27 20-27 20 27 12-27"/><path pathLength="1" style="--i:5" d="M100 67l20 58 20-58"/><path pathLength="1" style="--i:6" d="M70 74c2 22 12 34 26 42"/><path pathLength="1" style="--i:7" d="M170 74c-2 22-12 34-26 42"/></svg><b>EditNova</b></div>
+<header>
+  <button type="button" class="mark" title="Go to the dashboard"><svg viewBox="0 0 40 40" aria-hidden="true"><circle pathLength="1" cx="20" cy="24" r="12"/><path pathLength="1" d="M14 8h12l3 4-9 7-9-7z"/></svg>EditNova</button>
+  <input id="name" aria-label="Design name" maxlength="60" spellcheck="false">
+  <button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3.5 8.5 8 13M4 8.5h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 4.5 4.5L16 13M20 8.5H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <button id="resize">Size</button><span id="saved" role="status"></span>
+  <button id="play">▶ Play</button><button id="export" class="go">Save</button>
+</header>
+<nav id="rail" aria-label="Tools"></nav>
+<section id="panel" aria-label="Tool options"></section>
+<main id="stage">
+  <div id="board"><canvas id="cv"></canvas><div id="over"></div></div>
+  <div id="toast" role="status"></div>
+</main>
+<section id="props" aria-label="Edit"></section>
+<footer>
+  <form id="ask"><button type="button" id="gem" title="EditNova AI" aria-label="Choose the AI"></button><input id="text" maxlength="500" autocomplete="off" aria-label="Tell EditNova AI what you want" placeholder="Type or say it: “make the headline gold and add captions”"><button type="button" id="mic" title="Speak to EditNova" aria-label="Speak to EditNova"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="go">Do it</button></form>
+  <div id="pages"></div>
+  <div id="zoom"><button data-z="-1" aria-label="Zoom out">−</button><button data-z="0" id="zv" title="Fit to screen">Fit</button><button data-z="1" aria-label="Zoom in">+</button></div>
+</footer>
+<input type="file" id="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,video/*,.mov,.mp4,.m4v,.mkv" multiple hidden><input type="file" id="sfile" accept="audio/*,video/mp4,.m4a" hidden>
+<input type="file" id="ffile" accept=".ttf,.otf,.woff,.woff2" hidden>
+<div id="home" hidden></div><div id="show" hidden></div><div id="gate" hidden></div><dialog id="dlg"></dialog>
+<script src="./lib.js?v=84dec319"></script><script src="./lite.js?v=84dec319"></script><script src="./words.js?v=84dec319"></script><script src="./render.js?v=84dec319"></script><script src="./templates.js?v=84dec319"></script><script src="./app.js?v=84dec319"></script><script src="./motion.js?v=84dec319"></script><script src="./tools.js?v=84dec319"></script><script src="./extras.js?v=84dec319"></script><script src="./after.js?v=84dec319"></script>
+</body>
+</html>
